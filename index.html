@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng Huấn Luyện Quản Trị Viên</title>
+
+  <!-- Font (sang & học thuật hơn) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* Dark, formal palette */
+      --bg0:#070A10;
+      --bg1:#0B1220;
+      --card: rgba(18, 24, 38, .78);
+      --card2: rgba(12, 18, 30, .82);
+      --ink:#E6EAF2;
+      --muted:#A7B0C2;
+      --muted2:#8A95AA;
+
+      --navy:#0B1220;
+      --gold:#C9A44A;
+      --gold2:#E1C46D;
+
+      --line: rgba(230,234,242,.10);
+      --line2: rgba(201,164,74,.22);
+
+      --ring: rgba(201,164,74,.22);
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --shadow2: 0 12px 40px rgba(0,0,0,.40);
+      --radius: 18px;
+      /* ===== AI Chatbot Watermark Background ===== */
+body::before{
+  content:"";
+  position: fixed;
+  top:0;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:-1;
+  pointer-events:none;
+
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><g fill='none' stroke='%23C9A44A' stroke-width='4'><rect x='40' y='50' rx='20' ry='20' width='120' height='90'/><circle cx='80' cy='95' r='6'/><circle cx='120' cy='95' r='6'/><path d='M80 120h40'/><path d='M100 30v20'/></g></svg>");
+
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  background-position: center;
+
+  opacity: 0.05;
+  filter: blur(1.2px);
+}
+
+
+      /* Make Vapi panel narrower */
+      --rightW: 220px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(1100px 520px at 18% 0%, rgba(201,164,74,.10), transparent 60%),
+        radial-gradient(900px 520px at 85% 10%, rgba(99,102,241,.08), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg0));
+    }
+
+    /* Top header */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(7,10,16,.72);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner{
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 280px;
+    }
+    .crest{
+      width:38px;height:38px;
+      border-radius: 12px;
+      background:
+        linear-gradient(135deg, rgba(201,164,74,.95), rgba(140,110,35,.95));
+      box-shadow: 0 14px 28px rgba(201,164,74,.18);
+      position:relative;
+      overflow:hidden;
+      border: 1px solid rgba(201,164,74,.25);
+    }
+    .crest::after{
+      content:"";
+      position:absolute; inset:-40%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.24), transparent 55%);
+      transform: rotate(18deg);
+    }
+    .titlebox{
+      display:flex;
+      flex-direction:column;
+      line-height:1.1;
+    }
+    .title{
+      font-family: "Playfair Display", serif;
+      font-size: 20px;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin:0;
+    }
+    .subtitle{
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--muted2);
+    }
+    .top-right{
+      text-align:right;
+      color:var(--muted2);
+      font-size:12px;
+    }
+    .top-right .k{
+      font-weight:700;
+      color: var(--ink);
+      letter-spacing:.2px;
+    }
+
+    /* Layout */
+    .wrap{
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 20px 26px;
+      display:grid;
+      grid-template-columns: 1fr var(--rightW);
+      gap: 14px;
+      align-items:start;
+    }
+
+    /* Tabs */
+    .tabs{
+      display:flex;
+      gap:10px;
+      justify-content:flex-start;
+      margin: 6px 0 14px;
+      flex-wrap:wrap;
+    }
+    .tab{
+      border: 1px solid rgba(230,234,242,.14);
+      background: rgba(18, 24, 38, .55);
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor:pointer;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+      user-select:none;
+    }
+    .tab:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(0,0,0,.35);
+      border-color: rgba(201,164,74,.30);
+      background: rgba(18, 24, 38, .70);
+    }
+    .tab.active{
+      background: linear-gradient(135deg, rgba(201,164,74,.95), rgba(140,110,35,.95));
+      color:#10131B;
+      border-color: rgba(201,164,74,.0);
+      box-shadow: 0 16px 34px rgba(201,164,74,.18);
+    }
+
+    /* Cards */
+    .card{
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    /* Main content card */
+    .hero{
+      padding: 14px;
+    }
+    .hero-inner{
+      padding: 22px;
+      border-radius: 16px;
+      background:
+        radial-gradient(700px 260px at 18% 0%, rgba(201,164,74,.10), transparent 60%),
+        radial-gradient(500px 220px at 85% 10%, rgba(99,102,241,.08), transparent 60%),
+        var(--card2);
+      border: 1px solid rgba(230,234,242,.10);
+      box-shadow: var(--shadow2);
+    }
+    .case-title{
+      margin: 0 0 10px;
+      font-size: 25px;
+      letter-spacing: .2px;
+      color: var(--ink);
+    }
+    .divider{
+      height:1px;
+      background: linear-gradient(90deg, rgba(201,164,74,.45), rgba(230,234,242,.14), rgba(201,164,74,.20));
+      margin: 10px 0 16px;
+    }
+    .case-text{
+      font-size: 18.5px;
+      line-height: 1.85;
+      color: rgba(230,234,242,.92);
+      white-space: pre-line;
+      text-align: justify;
+    }
+    .qbox{
+      margin-top: 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(201,164,74,.28);
+      background: rgba(201,164,74,.06);
+      padding: 14px 14px;
+    }
+    .qbox h4{
+      margin:0 0 8px;
+      font-size: 12.5px;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      color: var(--gold2);
+    }
+    .qbox .q{
+      margin:0;
+      white-space: pre-line;
+      line-height: 1.7;
+      font-size: 14.5px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Welcome */
+    .welcome{
+      text-align:center;
+      padding: 44px 18px;
+      color: var(--muted);
+    }
+    .welcome h2{
+      margin: 0 0 10px;
+      font-family: "Playfair Display", serif;
+      color: var(--ink);
+      font-size: 22px;
+    }
+    .welcome p{
+      margin: 0;
+      color: var(--muted2);
+      line-height:1.7;
+      font-size: 14.5px;
+    }
+    .tip{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      margin-top: 16px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(230,234,242,.10);
+      background: rgba(18, 24, 38, .55);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .dot{
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 6px rgba(201,164,74,.12);
+    }
+
+    /* Right panel */
+    .assistant-head{
+      padding: 12px 12px;
+      background: linear-gradient(135deg, rgba(6,10,18,.96), rgba(18,24,38,.92));
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      border-bottom: 1px solid rgba(230,234,242,.08);
+    }
+    .assistant-head .h{
+      font-weight: 800;
+      letter-spacing: .2px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width: 0;
+    }
+    .badge{
+      font-size: 11.5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(201,164,74,.22);
+      background: rgba(201,164,74,.10);
+      color: var(--gold2);
+      white-space: nowrap;
+    }
+
+    /* AI avatar icon */
+    .ai-avatar{
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display:grid;
+      place-items:center;
+      border: 1px solid rgba(201,164,74,.28);
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.10), transparent 55%),
+        rgba(201,164,74,.12);
+      box-shadow: 0 12px 26px rgba(201,164,74,.12);
+      flex: 0 0 auto;
+    }
+    .ai-avatar svg{
+      width: 20px; height: 20px;
+      fill: none;
+      stroke: var(--gold2);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .assistant-body{
+      padding: 5px 5px 7px;
+    }
+    .note{
+      font-size: 12.5px;
+      color: var(--muted2);
+      line-height: 1.55;
+      margin: 0 0 10px;
+    }
+    .note b{ color: var(--ink); }
+
+    /* Make widget fit nicely */
+    vapi-widget{
+      display:block;
+      width: 100%;
+      min-height: 430px; /* smaller height to match narrower panel */
+      border-radius: 14px;
+      overflow:hidden;
+      border: 1px solid rgba(230,234,242,.10);
+      box-shadow: 0 10px 28px rgba(0,0,0,.40);
+      background: rgba(255,255,255,.02);
+    }
+
+    /* Responsive */
+    @media (max-width: 1040px){
+      :root{ --rightW: 100%; }
+      .wrap{ grid-template-columns: 1fr; }
+      vapi-widget{ min-height: 560px; }
+      .top-right{ display:none; }
+    }
+
+    /* Focus rings */
+    .tab:focus{ outline:none; box-shadow: 0 0 0 4px var(--ring); }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="crest" aria-hidden="true"></div>
+        <div class="titlebox">
+          <p class="title">Phòng Huấn Luyện Quản Trị Viên</p>
+          <p class="subtitle">Mô-đun luyện tập: Phân tích bối cảnh & lựa chọn phong cách lãnh đạo</p>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <div class="k">Chế độ lớp học</div>
+        <div>Chọn tình huống → trao đổi với trợ lý giọng nói</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- LEFT -->
+    <section>
+      <div class="tabs" id="tabs">
+        <button class="tab" data-id="1" type="button">Tình huống 1</button>
+        <button class="tab" data-id="2" type="button">Tình huống 2</button>
+        <button class="tab" data-id="3" type="button">Tình huống 3</button>
+      </div>
+
+      <div class="card hero">
+        <div class="hero-inner" id="welcome">
+          <div class="welcome">
+            <h2>Chào mừng bạn quay trở lại!</h2>
+            <p>Hãy chọn một tình huống phía trên để bắt đầu phần luyện tập phân tích bối cảnh quản trị và liên hệ phong cách lãnh đạo.</p>
+            <div class="tip"><span class="dot" aria-hidden="true"></span> Tip: bấm từng tình huống để xem <b>nội dung</b> + <b>câu hỏi</b></div>
+          </div>
+        </div>
+
+        <div class="hero-inner" id="caseView" style="display:none;">
+          <h2 class="case-title" id="caseTitle"></h2>
+          <div class="divider"></div>
+          <div class="case-text" id="caseBody"></div>
+
+          <div class="qbox" id="caseQBox">
+            <h4>Câu hỏi</h4>
+            <p class="q" id="caseQuestion"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT -->
+    <aside class="card">
+      <div class="assistant-head">
+        <div class="h">
+          <span class="ai-avatar" aria-hidden="true" title="AI Assistant">
+            <!-- Simple “AI/robot” icon (inline SVG) -->
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3v3"></path>
+              <path d="M8 6h8"></path>
+              <path d="M7 10.5h10"></path>
+              <path d="M9.5 14h.01"></path>
+              <path d="M14.5 14h.01"></path>
+              <path d="M9 17h6"></path>
+              <path d="M7.5 20h9a3 3 0 0 0 3-3v-5a6.5 6.5 0 0 0-13 0v5a3 3 0 0 0 3 3z"></path>
+            </svg>
+          </span>
+          <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Trợ lý giọng nói (Vapi)</span>
+        </div>
+        <span class="badge">VOICE</span>
+      </div>
+
+      <div class="assistant-body">
+        <p class="note">
+          <b>Lưu ý mic:</b> Khi bấm “Start / Bắt đầu nói”, trình duyệt sẽ hỏi quyền Microphone → chọn <b>Allow</b>.
+          Nếu không nghe tiếng, kiểm tra biểu tượng mic trên thanh địa chỉ Chrome (Site settings → Microphone).
+        </p>
+
+        <!-- Vapi widget -->
+        <vapi-widget
+          public-key="e8fb1280-318d-4055-b79e-05996f051f24"
+          assistant-id="544c5248-721c-43c2-9689-c7aab6e108f4"
+          mode="voice"
+          size="full"
+        ></vapi-widget>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Vapi widget loader (CDN chính thức) -->
+  <script
+    src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js"
+    async
+    type="text/javascript"
+  ></script>
+
+  <script>
+    // ===== DATA =====
+    const CASES = {
+      1: {
+        title: "Tình huống 1: Sự cố tại Alpha Manufacturing",
+        body:
+`Công ty Alpha Manufacturing, chuyên sản xuất linh kiện nhựa công nghiệp, đang trong giai đoạn cao điểm cuối năm.dây chuyền phải hoạt động tối đa công suất.
+
+SÁNG nay, công ty vừa nhận một đơn hàng gấp phải giao vào sáng ngày mai, nếu không công ty có thể bị phạt hợp đồng và mất uy tín với khách hàng. Tuy nhiên, máy duy nhất có thể sản xuất loại linh kiện trong đơn hàng này – bất ngờ bị hỏng.
+
+Người phụ trách chính máy này, anh Nam, mới vào công ty được 2 tháng, chỉ mới quen với vận hành cơ bản và chưa có kinh nghiệm xử lý tình huống khẩn cấp. Bộ phận Kinh doanh liên tục gây áp lực, yêu cầu “bằng mọi giá phải sản xuất ngay để kịp giao hàng”. Trong khi đó, bộ phận Sản xuất báo rằng không có nhân sự kịp thời và họ cũng đang sản xuất theo kế hoạch rồi.`,
+        question:
+`1) Hãy kiệt kê đặc điểm về bối cảnh quản trị trong tình huống.
+2) Hãy liên hệ với 1 trong 3 phong cách lãnh đạo vừa học và giải thích ngắn gọn vì sao bạn chọn phong cách đó.`
+      },
+
+      2: {
+        title: "Tình huống 2: Sự phân tán ý tưởng tại Orion Media",
+        body:
+`Công ty Orion Media chuyên sản xuất nội dung truyền thông cho doanh nghiệp. Tháng này, công ty nhận dự án lớn từ một thương hiệu quốc tế muốn tung ra chiến dịch quảng cáo tại Việt Nam. Dự án không yêu cầu hoàn thành gấp, nhưng đòi hỏi sự sáng tạo cao, cần nhiều góc nhìn để lựa chọn concept phù hợp.
+
+Đội dự án gồm 8 người giàu kinh nghiệm (copywriter, designer, planner, data, producer, account). Tuy nhiên, tại cuộc họp đầu tiên, mỗi người đưa ra một hướng tiếp cận khác nhau khiến thảo luận bị phân tán và chưa thống nhất được concept chung.`,
+        question:
+`1) Chọn phong cách lãnh đạo nào? Vì sao?
+2) Nếu bạn là Giám đốc Sáng tạo, bạn sẽ làm gì để hội tụ ý tưởng và chốt hướng đi?`
+      },
+
+      3: {
+        title: "Tình huống 3: Dự án nhận diện tại Nova Design",
+        body:
+`Công ty Nova Design chuyên thiết kế nhận diện thương hiệu. Đội ngũ gồm 7 designer nhiều kinh nghiệm, mỗi người có phong cách riêng và quen làm việc độc lập.
+
+Công ty nhận dự án thiết kế bộ nhận diện mới cho một thương hiệu thời trang. Thời gian triển khai đã được thỏa thuận phù hợp, các mốc deadline rõ ràng. Khách hàng mong muốn nhiều phương án độc đáo để lựa chọn.`,
+        question:
+`1) Phong cách lãnh đạo nào phù hợp? Vì sao?
+2) Nếu bạn là Giám đốc Sáng tạo, bạn tổ chức công việc thế nào để vừa đa dạng phương án vừa đúng tiến độ?`
+      }
+    };
+
+    // ===== UI HOOKS =====
+    const tabs = document.getElementById("tabs");
+    const welcome = document.getElementById("welcome");
+    const caseView = document.getElementById("caseView");
+
+    const caseTitle = document.getElementById("caseTitle");
+    const caseBody = document.getElementById("caseBody");
+    const caseQuestion = document.getElementById("caseQuestion");
+
+    function setActiveTab(id){
+      [...tabs.querySelectorAll(".tab")].forEach(btn=>{
+        btn.classList.toggle("active", btn.dataset.id === String(id));
+      });
+    }
+
+    function showCase(id){
+      const c = CASES[id];
+      if(!c) return;
+
+      welcome.style.display = "none";
+      caseView.style.display = "block";
+
+      caseTitle.textContent = c.title;
+      caseBody.textContent = c.body;
+      caseQuestion.textContent = c.question;
+
+      setActiveTab(id);
+    }
+
+    tabs.addEventListener("click", (e)=>{
+      const btn = e.target.closest(".tab");
+      if(!btn) return;
+      showCase(btn.dataset.id);
+    });
+
+    // mặc định không mở tình huống nào
+  </script>
+</body>
+</html>
